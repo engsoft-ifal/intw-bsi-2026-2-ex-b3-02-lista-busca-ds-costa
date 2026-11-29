@@ -14,4 +14,20 @@ const busca = document.querySelector("#busca");
 //
 // TODO 2: chame render() ao carregar a página e a cada evento "input" na busca.
 
-// escreva seu código aqui
+function render(filtro) {
+  const texto = filtro.toLowerCase();
+  const resultado = cursos.filter((c) => c.nome.toLowerCase().includes(texto));
+
+  if (resultado.length === 0) {
+    lista.innerHTML = "<li>Nada encontrado</li>";
+    return;
+  }
+
+  lista.innerHTML = resultado.map((c) => `<li>${c.nome}</li>`).join("");
+}
+
+render("");
+
+busca.addEventListener("input", () => {
+  render(busca.value);
+});
